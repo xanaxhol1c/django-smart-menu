@@ -1,0 +1,49 @@
+/* Загальний контейнер */
+ul {
+    list-style: none;
+    margin: 0;
+    padding-left: 20px; /* відступ для вкладеностей */
+    position: relative;
+}
+
+/* Вертикальна лінія для вкладеного списку */
+ul::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 8px;
+    bottom: 0;
+    width: 1px;
+    background: #ccc;
+}
+
+/* Кожен пункт меню */
+ul li {
+    margin: 0;
+    padding: 0 0 0 20px;
+    line-height: 1.8;
+    position: relative;
+}
+
+/* Горизонтальна лінія до елемента */
+ul li::before {
+    content: "";
+    position: absolute;
+    top: 0.9em;  /* по центру тексту */
+    left: 0;
+    width: 12px;
+    height: 1px;
+    background: #ccc;
+}
+
+/* Посилання */
+ul li a {
+    text-decoration: none;
+    color: #333;
+}
+
+/* Активний пункт */
+ul li a.active {
+    font-weight: bold;
+    color: #d93025;
+}

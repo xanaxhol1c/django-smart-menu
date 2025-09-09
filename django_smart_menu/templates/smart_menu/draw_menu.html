@@ -1,0 +1,12 @@
+<ul>
+    {% for item in menu_items %}
+        <li>
+            <a href="/{{item.get_full_url}}/">{{item.title}}</a>
+            {% if item.child_items %}
+                {% with menu_items=item.child_items template_name="smart_menu/draw_menu.html"%}
+                    {% include template_name %}
+                {% endwith %}
+            {% endif %}
+        </li>
+    {% endfor %}
+</ul>

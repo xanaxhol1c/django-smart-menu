@@ -22,3 +22,8 @@ class MenuItem(models.Model):
     def __str__(self):
         return self.title
     
+    def get_full_url(self):
+        if self.parent:
+            return f'{self.parent.get_full_url()}/{self.url}'
+        return self.url
+    
