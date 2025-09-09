@@ -10,11 +10,13 @@ def draw_menu(context, menu_name):
     except KeyError:
         request_path = '/'
 
+    request_path = request_path.lstrip('/')
     menu = Menu.objects.get(name=menu_name)
     all_items = MenuItem.objects.filter(menu=menu)
 
     item_map = {item.pk: item for item in all_items}
     root_items = []
+    active_item = None
 
     for item in all_items:
         item.child_items = []
@@ -25,6 +27,21 @@ def draw_menu(context, menu_name):
         else:
             root_items.append(item)
 
+        if request_path.startswith(item.get_full_url()):
+            if not active_item or len(item.get_full_url()) > len(active_item.get_full_url()):
+                active_item = item
+
+    expanded_items_ids = set()
+    if active_item:
+        expanded_items_ids.add(active_item.id)
+        parent = item_map.get(active_item.parent_id)
+
+        while parent:
+            expanded_items_ids.add(parent.id)
+            parent = item_map.get(parent.parent_id)
+        
     return {
-        'menu_items' : root_items
+        'menu_items' : root_items,
+        'expanded_items_ids' : expanded_items_ids, 
+        'active_item' : active_item
     }
