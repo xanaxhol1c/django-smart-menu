@@ -11,8 +11,8 @@ def draw_menu(context, menu_name):
         request_path = '/'
 
     request_path = request_path.lstrip('/')
-    menu = Menu.objects.get(name=menu_name)
-    all_items = MenuItem.objects.filter(menu=menu)
+    
+    all_items = MenuItem.objects.filter(menu__name=menu_name).select_related('menu')
 
     item_map = {item.pk: item for item in all_items}
     root_items = []
